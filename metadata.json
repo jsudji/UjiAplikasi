@@ -1,0 +1,6 @@
+{
+  "name": "UjiTugas — Laboratorium Latihan Pengujian Aplikasi",
+  "description": "Aplikasi web sederhana untuk murid berlatih pengujian perangkat lunak (black-box testing) dengan target aplikasi daftar tugas, kalkulator diskon, lembar kasus uji, dan kode HTML/CSS/JS murni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
