@@ -5,12 +5,10 @@ import {
   Trash2,
   Plus,
   Search,
-  AlertTriangle,
-  Eye,
-  EyeOff,
   RotateCcw,
 } from 'lucide-react';
 import { TodoItem, TestMode, INITIAL_TODOS } from '../data/testingTemplates';
+import { TeacherKeyPanel } from './TeacherKeyPanel';
 
 type FilterType = 'all' | 'active' | 'completed';
 
@@ -31,7 +29,6 @@ export const TodoAppTarget: React.FC<TodoAppTargetProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
-  const [showBugHints, setShowBugHints] = useState(false);
 
   const activeCount = todos.filter((t) => !t.completed).length;
   const completedCount = todos.filter((t) => t.completed).length;
@@ -168,44 +165,10 @@ export const TodoAppTarget: React.FC<TodoAppTargetProps> = ({
   return (
     <div className="space-y-6">
       {mode === 'buggy' && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 text-sm text-amber-950">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-medium">
-              <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" />
-              <span>Mode Latihan Bug Aktif: Temukan cacat tersembunyi menggunakan kasus uji.</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowBugHints((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100/60 transition-colors whitespace-nowrap shrink-0"
-            >
-              {showBugHints ? (
-                <>
-                  <EyeOff className="h-3.5 w-3.5" />
-                  Sembunyikan Kunci Guru
-                </>
-              ) : (
-                <>
-                  <Eye className="h-3.5 w-3.5" />
-                  Kunci Guru
-                </>
-              )}
-            </button>
-          </div>
-          {showBugHints && (
-            <ul className="mt-3 space-y-1.5 border-t border-amber-200 pt-3 text-xs text-amber-900 list-disc pl-5">
-              <li>
-                <strong>Bug 1 (Validasi Spasi & Batas):</strong> Input hanya spasi (&quot;   &quot;) lolos disimpan dan teks &gt; 100 karakter tidak ditolak.
-              </li>
-              <li>
-                <strong>Bug 2 (Hapus Saat Difilter):</strong> Saat tab Aktif/Selesai dipilih, tombol Hapus memakai indeks array terfilter sehingga menghapus item yang keliru.
-              </li>
-              <li>
-                <strong>Bug 3 (Hapus Selesai):</strong> Tombol &quot;Hapus Selesai&quot; keliru menyisakan tugas selesai dan membuang tugas aktif.
-              </li>
-            </ul>
-          )}
-        </div>
+        <TeacherKeyPanel
+          appId="todo"
+          bannerText="Mode Latihan Bug Aktif: Temukan cacat tersembunyi menggunakan kasus uji."
+        />
       )}
 
       {/* Add Task Form */}

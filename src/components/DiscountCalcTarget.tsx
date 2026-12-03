@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Calculator, AlertTriangle, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { Calculator, RotateCcw } from 'lucide-react';
 import { TestMode } from '../data/testingTemplates';
+import { TeacherKeyPanel } from './TeacherKeyPanel';
 
 interface DiscountCalcTargetProps {
   mode: TestMode;
@@ -34,7 +35,6 @@ export const DiscountCalcTarget: React.FC<DiscountCalcTargetProps> = ({
   const [promoCode, setPromoCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [result, setResult] = useState<CalcResult | null>(null);
-  const [showBugHints, setShowBugHints] = useState(false);
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,44 +116,10 @@ export const DiscountCalcTarget: React.FC<DiscountCalcTargetProps> = ({
   return (
     <div className="space-y-6">
       {mode === 'buggy' && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 text-sm text-amber-950">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-medium">
-              <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" />
-              <span>Mode Latihan Bug Aktif: Uji nilai batas, angka negatif, dan huruf kecil.</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowBugHints((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100/60 transition-colors whitespace-nowrap shrink-0"
-            >
-              {showBugHints ? (
-                <>
-                  <EyeOff className="h-3.5 w-3.5" />
-                  Sembunyikan Kunci Guru
-                </>
-              ) : (
-                <>
-                  <Eye className="h-3.5 w-3.5" />
-                  Kunci Guru
-                </>
-              )}
-            </button>
-          </div>
-          {showBugHints && (
-            <ul className="mt-3 space-y-1.5 border-t border-amber-200 pt-3 text-xs text-amber-900 list-disc pl-5">
-              <li>
-                <strong>Bug 1 (Validasi Negatif/Nol):</strong> Harga negatif atau jumlah 0 tetap dihitung sehingga total bayar menjadi minus.
-              </li>
-              <li>
-                <strong>Bug 2 (Case-Sensitive):</strong> Kode promo &quot;hemat10&quot; huruf kecil ditolak karena tidak diubah ke huruf kapital.
-              </li>
-              <li>
-                <strong>Bug 3 (Boundary Off-by-One):</strong> Diskon grosir 5% baru aktif di jumlah 6, padahal aturan spesifikasi minimal 5 item.
-              </li>
-            </ul>
-          )}
-        </div>
+        <TeacherKeyPanel
+          appId="discount"
+          bannerText="Mode Latihan Bug Aktif: Uji nilai batas, angka negatif, dan huruf kecil."
+        />
       )}
 
       <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
